@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2022 개정 국어과 선택과목 꿀팁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>시지혜 샘의 국어 선택과목 뭐 듣지? 🤔</h1>
+            <div class="subtitle">고등학교 1학년을 위한 2022 개정교육과정 국어 선택과목 가이드</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Visualization Area -->
+        <main class="visualization-area" id="visArea">
+            <div class="vis-header">
+                <h2>📚 국어과 선택과목 한눈에 보기</h2>
+                <p>궁금한 과목 스티커를 눌러봐!</p>
+            </div>
+
+            <div class="curriculum-map" id="mapContainer">
+                <!-- Columns will be injected here via JS -->
+            </div>
+
+            <!-- Detail Modal -->
+            <div class="subject-detail-modal" id="detailModal">
+                <div class="modal-header">
+                    <div>
+                        <h3 class="modal-title" id="modalTitle">과목명</h3>
+                        <span class="modal-type" id="modalType"
+                            style="background:#eee; padding:2px 8px; border-radius:10px; font-size:0.8rem; color:#666;">구분</span>
+                    </div>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <p style="margin-bottom: 1rem; color: #555; font-size: 1.1rem; line-height:1.6;" id="modalGoal">과목
+                        목표 설명...</p>
+                    <h4 style="color: var(--primary-color);">📌 주요 내용</h4>
+                    <p style="font-size: 0.95rem; color: #666; margin-bottom: 1rem;" id="modalContents">내용...</p>
+                    <h4 style="color: #FDCB6E;">🎯 주요 성취기준</h4>
+                    <p style="font-size: 0.95rem; color: #666; margin-bottom: 1rem;" id="modalStandards">성취기준...</p>
+                    <h4 style="color: var(--secondary-color);">👀 이런 친구에게 추천해!</h4>
+                    <p style="font-size: 0.95rem; color: #666;" id="modalStudent">학생...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chatbot Sidebar -->
+        <aside class="chatbot-area">
+            <div class="chat-header">
+                <h3>💬 진로 상담 챗봇</h3>
+                <p>너의 꿈을 말해줘! 과목을 추천해줄게.</p>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    안녕! 반가워 😊<br>
+                    네가 가고 싶은 <strong>학과</strong>나 꿈꾸는 <strong>직업</strong>을 말해주면 딱 맞는 국어 과목을 골라줄게!<br>
+                    (예: 기자, 작가, 국어교육과 등)
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="여기에 입력해봐..."
+                    onkeypress="handleEnter(event)">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

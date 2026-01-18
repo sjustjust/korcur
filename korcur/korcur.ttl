@@ -1,0 +1,440 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kcurr: <http://example.org/korean-curriculum#> .
+
+############################
+# 공통 클래스 및 프로퍼티
+############################
+
+kcurr:Curriculum      a rdfs:Class .
+kcurr:Domain          a rdfs:Class .
+kcurr:CoreCompetency  a rdfs:Class .
+kcurr:Subject         a rdfs:Class .
+kcurr:AchievementStandard a rdfs:Class .
+kcurr:Major           a rdfs:Class .
+kcurr:Job             a rdfs:Class .
+kcurr:CareerField     a rdfs:Class .
+kcurr:Chatbot         a rdfs:Class .
+kcurr:ChatbotIntent   a rdfs:Class .
+kcurr:ChatbotRule     a rdfs:Class .
+kcurr:UIRegion        a rdfs:Class .
+kcurr:Page            a rdfs:Class .
+
+# 커리큘럼 구조
+kcurr:hasDomain            a rdf:Property ; rdfs:domain kcurr:Curriculum ; rdfs:range kcurr:Domain .
+kcurr:hasCoreCompetency    a rdf:Property ; rdfs:domain kcurr:Curriculum ; rdfs:range kcurr:CoreCompetency .
+kcurr:hasSubject           a rdf:Property ; rdfs:domain kcurr:Curriculum ; rdfs:range kcurr:Subject .
+
+# UI·페이지 구조
+kcurr:hasMainRegion        a rdf:Property ; rdfs:domain schema:WebPage ; rdfs:range kcurr:UIRegion .
+kcurr:hasRightSidebar      a rdf:Property ; rdfs:domain schema:WebPage ; rdfs:range kcurr:UIRegion .
+kcurr:visualizesStructureOf a rdf:Property ; rdfs:domain kcurr:UIRegion ; rdfs:range kcurr:Curriculum .
+kcurr:showsDomainWheel     a rdf:Property ; rdfs:range kcurr:Domain .
+kcurr:showsCoreCompetencyMap a rdf:Property ; rdfs:range kcurr:CoreCompetency .
+kcurr:representsSubject    a rdf:Property ; rdfs:domain schema:WebPage ; rdfs:range kcurr:Subject .
+
+# 과목 정보
+kcurr:subjectType        a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range xsd:string .
+kcurr:relatedDomain      a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range kcurr:Domain .
+kcurr:subjectGoal        a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range xsd:string .
+kcurr:keyContents        a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range xsd:string .
+kcurr:forStudentType     a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range xsd:string .
+kcurr:hasAchievementStandard a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range kcurr:AchievementStandard .
+
+# 진로 매칭
+kcurr:recommendedSubject   a rdf:Property ; rdfs:domain kcurr:Job , kcurr:Major ; rdfs:range kcurr:Subject .
+kcurr:typicalMajorForJob   a rdf:Property ; rdfs:domain kcurr:Job ; rdfs:range kcurr:Major .
+kcurr:belongsToField       a rdf:Property ; rdfs:domain kcurr:Job , kcurr:Major ; rdfs:range kcurr:CareerField .
+kcurr:typicalJobForSubject a rdf:Property ; rdfs:domain kcurr:Subject ; rdfs:range kcurr:Job .
+
+# 챗봇
+kcurr:intent             a rdf:Property ; rdfs:domain kcurr:Chatbot ; rdfs:range kcurr:ChatbotIntent .
+kcurr:usesRule           a rdf:Property ; rdfs:domain kcurr:Chatbot ; rdfs:range kcurr:ChatbotRule .
+kcurr:triggerJob         a rdf:Property ; rdfs:domain kcurr:ChatbotRule ; rdfs:range kcurr:Job .
+kcurr:triggerMajor       a rdf:Property ; rdfs:domain kcurr:ChatbotRule ; rdfs:range kcurr:Major .
+kcurr:returnsSubject     a rdf:Property ; rdfs:domain kcurr:ChatbotRule ; rdfs:range kcurr:Subject .
+kcurr:bindsChatbot       a rdf:Property ; rdfs:domain kcurr:UIRegion ; rdfs:range kcurr:Chatbot .
+kcurr:hasSearchInputHint a rdf:Property ; rdfs:domain kcurr:UIRegion ; rdfs:range xsd:string .
+
+############################
+# 사이트/홈페이지 전체 구조
+############################
+
+kcurr:KoreanElectiveSite2022 a schema:WebSite ;
+    rdfs:label "2022 개정 고등학교 국어과 선택과목 안내 사이트"@ko ;
+    schema:name "2022 개정 고등학교 국어과 선택과목 안내"@ko ;
+    schema:url "https://example.org/korean-2022-electives" ;
+    schema:about kcurr:KoreanCurriculum2022 ;
+    schema:mainEntity kcurr:HomePage_KoreanElective .
+
+kcurr:HomePage_KoreanElective a kcurr:Page , schema:WebPage ;
+    rdfs:label "국어과 선택과목 안내 메인 페이지"@ko ;
+    kcurr:hasMainRegion kcurr:MainRegion_CurriculumOverview ;
+    kcurr:hasRightSidebar kcurr:RightSidebar_CareerChat ;
+    schema:breadcrumb "홈 > 국어과 > 선택과목 안내"@ko .
+
+############################
+# 메인 영역: 국어과 교육과정 구조·핵심개념 시각화
+############################
+
+kcurr:KoreanCurriculum2022 a kcurr:Curriculum ;
+    rdfs:label "2022 개정 고등학교 국어과 교육과정"@ko ;
+    kcurr:hasDomain kcurr:ListeningSpeaking ,
+                    kcurr:Reading ,
+                    kcurr:Writing ,
+                    kcurr:Grammar ,
+                    kcurr:Literature ,
+                    kcurr:Media ;
+    kcurr:hasCoreCompetency kcurr:CriticalCreativeThinking ,
+                            kcurr:DigitalMedia ,
+                            kcurr:Communication ,
+                            kcurr:CommunityRelationship ,
+                            kcurr:CulturalAppreciation ,
+                            kcurr:SelfReflection ;
+    kcurr:hasSubject kcurr:HwapbeopEoneo ,
+                     kcurr:DokseoJakmun ,
+                     kcurr:Munhak ,
+                     kcurr:JujeTamguDokseo ,
+                     kcurr:MunhakYeongsang ,
+                     kcurr:JikmuUisasotong ,
+                     kcurr:DokseoToronGeul쓰키 ,
+                     kcurr:MaechcheUisasotong ,
+                     kcurr:EoneosaenghwalTamgu .
+
+# 도메인
+kcurr:ListeningSpeaking a kcurr:Domain ;
+    rdfs:label "듣기·말하기"@ko .
+
+kcurr:Reading a kcurr:Domain ;
+    rdfs:label "읽기"@ko .
+
+kcurr:Writing a kcurr:Domain ;
+    rdfs:label "쓰기"@ko .
+
+kcurr:Grammar a kcurr:Domain ;
+    rdfs:label "문법"@ko .
+
+kcurr:Literature a kcurr:Domain ;
+    rdfs:label "문학"@ko .
+
+kcurr:Media a kcurr:Domain ;
+    rdfs:label "매체"@ko .
+
+# 핵심역량
+kcurr:CriticalCreativeThinking a kcurr:CoreCompetency ;
+    rdfs:label "비판적·창의적 사고 역량"@ko .
+
+kcurr:DigitalMedia a kcurr:CoreCompetency ;
+    rdfs:label "디지털·미디어 역량"@ko .
+
+kcurr:Communication a kcurr:CoreCompetency ;
+    rdfs:label "의사소통 역량"@ko .
+
+kcurr:CommunityRelationship a kcurr:CoreCompetency ;
+    rdfs:label "공동체·대인 관계 역량"@ko .
+
+kcurr:CulturalAppreciation a kcurr:CoreCompetency ;
+    rdfs:label "문화 향유 역량"@ko .
+
+kcurr:SelfReflection a kcurr:CoreCompetency ;
+    rdfs:label "자기 성찰·계발 역량"@ko .
+
+# 메인 UI 영역
+kcurr:MainRegion_CurriculumOverview a kcurr:UIRegion ;
+    rdfs:label "국어과 교육과정 구조 시각화 영역"@ko ;
+    kcurr:visualizesStructureOf kcurr:KoreanCurriculum2022 ;
+    kcurr:showsDomainWheel ( kcurr:ListeningSpeaking
+                             kcurr:Reading
+                             kcurr:Writing
+                             kcurr:Grammar
+                             kcurr:Literature
+                             kcurr:Media ) ;
+    kcurr:showsCoreCompetencyMap ( kcurr:CriticalCreativeThinking
+                                   kcurr:DigitalMedia
+                                   kcurr:Communication
+                                   kcurr:CommunityRelationship
+                                   kcurr:CulturalAppreciation
+                                   kcurr:SelfReflection ) .
+
+############################
+# 과목 정보(국어과 선택과목 안내 기반 요약)
+############################
+
+# 공통: 과목 클릭 시 이동하는 상세 페이지 템플릿
+kcurr:SubjectPage_HwapbeopEoneo a kcurr:Page , schema:WebPage ;
+    rdfs:label "화법과 언어 과목 상세"@ko ;
+    kcurr:representsSubject kcurr:HwapbeopEoneo .
+
+kcurr:SubjectPage_DokseoJakmun a kcurr:Page , schema:WebPage ;
+    rdfs:label "독서와 작문 과목 상세"@ko ;
+    kcurr:representsSubject kcurr:DokseoJakmun .
+
+kcurr:SubjectPage_Munhak a kcurr:Page , schema:WebPage ;
+    rdfs:label "문학 과목 상세"@ko ;
+    kcurr:representsSubject kcurr:Munhak .
+
+# (필요 시 다른 과목도 같은 패턴으로 추가)
+
+######## 화법과 언어 ########
+
+kcurr:HwapbeopEoneo a kcurr:Subject ;
+    rdfs:label "화법과 언어"@ko ;
+    kcurr:subjectType "일반 선택"@ko ;
+    kcurr:relatedDomain kcurr:ListeningSpeaking , kcurr:Grammar , kcurr:Media ;
+    kcurr:subjectGoal "다양한 담화 상황에서 목적과 청자에 맞게 말하기·듣기 전략을 선택하고, 언어 사용을 점검·조정하는 능력을 기른다."@ko ;
+    kcurr:keyContents "담화의 구조와 특징, 발표·토의·토론, 설득·협상 담화, 언어·준언어·비언어 표현, 공적인 말하기와 매체 활용 등"@ko ;
+    kcurr:forStudentType "말하기·토론·방송 활동에 관심이 많거나 언론·법·정치·광고 등 의사소통 중심 진로를 희망하는 학생에게 적합"@ko .
+
+######## 독서와 작문 ########
+
+kcurr:DokseoJakmun a kcurr:Subject ;
+    rdfs:label "독서와 작문"@ko ;
+    kcurr:subjectType "일반 선택"@ko ;
+    kcurr:relatedDomain kcurr:Reading , kcurr:Writing , kcurr:Media ;
+    kcurr:subjectGoal "다양한 분야의 글을 비판적으로 읽고 그 결과를 바탕으로 목적과 독자에 맞게 글을 쓰는 능력을 기른다."@ko ;
+    kcurr:keyContents "설명·논설·실용·문학 등 다양한 글의 구조와 표현, 독서 전략, 논리적 글쓰기, 글의 계획·집필·고쳐 쓰기 등"@ko ;
+    kcurr:forStudentType "논리적 사고와 글쓰기가 중요한 인문·사회·법·언론 계열 및 글쓰기 능력을 강화하고 싶은 학생에게 적합"@ko .
+
+######## 문학 ########
+
+kcurr:Munhak a kcurr:Subject ;
+    rdfs:label "문학"@ko ;
+    kcurr:subjectType "일반 선택"@ko ;
+    kcurr:relatedDomain kcurr:Literature ;
+    kcurr:subjectGoal "다양한 시대와 갈래의 문학 작품을 감상하고, 문학을 통해 자아와 타자, 공동체의 삶을 성찰하는 능력을 기른다."@ko ;
+    kcurr:keyContents "시·소설·수필·극 등 갈래별 특성과 표현, 현대·고전 문학 작품 감상, 문학 창작과 비평 활동 등"@ko ;
+    kcurr:forStudentType "문학·문화·예술 분야에 관심이 있거나 작가·교사·콘텐츠 제작 등 언어·스토리 기반 진로를 희망하는 학생에게 적합"@ko .
+
+######## 주제 탐구 독서 ########
+
+kcurr:JujeTamguDokseo a kcurr:Subject ;
+    rdfs:label "주제 탐구 독서"@ko ;
+    kcurr:subjectType "진로 선택"@ko ;
+    kcurr:relatedDomain kcurr:Reading , kcurr:Media ;
+    kcurr:subjectGoal "관심 있는 주제를 정하고 다양한 자료를 탐독하여 스스로 문제를 탐구하고 정리하는 능력을 기른다."@ko ;
+    kcurr:keyContents "주제 설정과 자료 찾기, 분야별 심화 읽기, 정보 정리와 재구성, 발표·보고서 작성 등"@ko ;
+    kcurr:forStudentType "특정 전공·직업 분야를 깊이 탐구하고 싶은 학생, 탐구 보고서·발표 활동을 준비하는 학생에게 적합"@ko .
+
+######## 문학과 영상 ########
+
+kcurr:MunhakYeongsang a kcurr:Subject ;
+    rdfs:label "문학과 영상"@ko ;
+    kcurr:subjectType "진로 선택"@ko ;
+    kcurr:relatedDomain kcurr:Literature , kcurr:Media ;
+    kcurr:subjectGoal "문학 작품과 영화·드라마·영상 콘텐츠를 비교 감상하며 스토리와 이미지 표현 방식을 이해한다."@ko ;
+    kcurr:keyContents "원작과 영상화 비교, 서사 구조와 장면 구성, 영상 언어, 스토리보드와 간단한 영상 기획·제작 등"@ko ;
+    kcurr:forStudentType "영상 제작, 영화·드라마, 스토리텔링 콘텐츠 분야에 관심 있는 학생에게 적합"@ko .
+
+######## 직무 의사소통 ########
+
+kcurr:JikmuUisasotong a kcurr:Subject ;
+    rdfs:label "직무 의사소통"@ko ;
+    kcurr:subjectType "진로 선택"@ko ;
+    kcurr:relatedDomain kcurr:ListeningSpeaking , kcurr:Writing , kcurr:Media ;
+    kcurr:subjectGoal "실제 직무 상황에서 필요로 하는 보고·협의·설명·설득 등 의사소통 능력을 기른다."@ko ;
+    kcurr:keyContents "회의·프레젠테이션, 직무 관련 문서 작성, 이메일·보고서·제안서, 현장 문제 해결을 위한 소통 전략 등"@ko ;
+    kcurr:forStudentType "기업·공공기관·서비스·현장 직무 등 실무 중심 진로를 희망하는 학생에게 적합"@ko .
+
+######## 독서 토론과 글쓰기 ########
+
+kcurr:DokseoToronGeul쓰키 a kcurr:Subject ;
+    rdfs:label "독서 토론과 글쓰기"@ko ;
+    kcurr:subjectType "융합 선택"@ko ;
+    kcurr:relatedDomain kcurr:Reading , kcurr:Writing , kcurr:ListeningSpeaking ;
+    kcurr:subjectGoal "다양한 책을 읽고 토론을 통해 관점을 나누며, 그 결과를 글로 정리하는 능력을 기른다."@ko ;
+    kcurr:keyContents "비평적 독서, 쟁점 정리, 토론 유형과 절차, 주장·근거 중심 글쓰기 등"@ko ;
+    kcurr:forStudentType "토론·논술·면접 준비가 필요하거나 의견 표현과 글쓰기 역량을 함께 키우고 싶은 학생에게 적합"@ko .
+
+######## 매체 의사소통 ########
+
+kcurr:MaechcheUisasotong a kcurr:Subject ;
+    rdfs:label "매체 의사소통"@ko ;
+    kcurr:subjectType "융합 선택"@ko ;
+    kcurr:relatedDomain kcurr:Media , kcurr:ListeningSpeaking , kcurr:Writing ;
+    kcurr:subjectGoal "디지털·다중매체 환경에서 정보를 비판적으로 수용하고, 효과적으로 전달하는 능력을 기른다."@ko ;
+    kcurr:keyContents "뉴스·광고·SNS·영상 등 다양한 매체 텍스트, 정보 분석과 비판적 읽기, 카드뉴스·포스터·영상 기획·제작 등"@ko ;
+    kcurr:forStudentType "언론·광고·홍보·미디어 관련 진로, 콘텐츠 제작에 관심 있는 학생에게 적합"@ko .
+
+######## 언어생활 탐구 ########
+
+kcurr:EoneosaenghwalTamgu a kcurr:Subject ;
+    rdfs:label "언어생활 탐구"@ko ;
+    kcurr:subjectType "융합 선택"@ko ;
+    kcurr:relatedDomain kcurr:Grammar , kcurr:Media , kcurr:Reading , kcurr:Writing ;
+    kcurr:subjectGoal "일상 언어생활과 사회 속 언어 사용 양상을 탐구하여 언어 감수성과 언어 예절을 기른다."@ko ;
+    kcurr:keyContents "표준어·방언·새말, 세대별·집단별 언어, 인터넷 언어, 차별 표현과 공정 언어 등"@ko ;
+    kcurr:forStudentType "언어 현상에 관심이 있거나 타인과의 소통 방식, 언어 문화에 대해 깊이 생각해 보고 싶은 학생에게 적합"@ko .
+
+############################
+# 진로 분야·학과·직업 (관련 직업 및 학과 기반 예시)
+############################
+
+# 분야
+kcurr:MediaField a kcurr:CareerField ;
+    rdfs:label "언론·미디어 분야"@ko .
+
+kcurr:EduResearchField a kcurr:CareerField ;
+    rdfs:label "교육·연구 분야"@ko .
+
+kcurr:LawPoliticsField a kcurr:CareerField ;
+    rdfs:label "정치·법률 분야"@ko .
+
+kcurr:MarketingBizField a kcurr:CareerField ;
+    rdfs:label "마케팅·비즈니스/홍보 분야"@ko .
+
+kcurr:CultureArtsField a kcurr:CareerField ;
+    rdfs:label "문화·예술/콘텐츠 분야"@ko .
+
+# 학과(예시)
+kcurr:KoreanLangLitMajor a kcurr:Major ;
+    rdfs:label "국어국문학과"@ko ;
+    kcurr:belongsToField kcurr:EduResearchField , kcurr:CultureArtsField ;
+    kcurr:recommendedSubject kcurr:Munhak , kcurr:DokseoJakmun ,
+                             kcurr:HwapbeopEoneo , kcurr:JujeTamguDokseo .
+
+kcurr:KoreanEduMajor a kcurr:Major ;
+    rdfs:label "국어교육과"@ko ;
+    kcurr:belongsToField kcurr:EduResearchField ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:DokseoJakmun ,
+                             kcurr:Munhak , kcurr:DokseoToronGeul쓰키 ,
+                             kcurr:EoneosaenghwalTamgu .
+
+kcurr:JournalismBroadcastingMajor a kcurr:Major ;
+    rdfs:label "신문방송학과"@ko ;
+    kcurr:belongsToField kcurr:MediaField ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:DokseoJakmun ,
+                             kcurr:MunhakYeongsang , kcurr:MaechcheUisasotong .
+
+kcurr:MediaCommMajor a kcurr:Major ;
+    rdfs:label "미디어커뮤니케이션학과"@ko ;
+    kcurr:belongsToField kcurr:MediaField , kcurr:MarketingBizField ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:DokseoJakmun ,
+                             kcurr:MaechcheUisasotong , kcurr:MunhakYeongsang .
+
+kcurr:AdvertisingPRMajor a kcurr:Major ;
+    rdfs:label "광고홍보학과"@ko ;
+    kcurr:belongsToField kcurr:MarketingBizField ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:DokseoJakmun ,
+                             kcurr:MaechcheUisasotong , kcurr:DokseoToronGeul쓰키 .
+
+# 직업(예시)
+kcurr:Journalist a kcurr:Job ;
+    rdfs:label "기자"@ko ;
+    kcurr:belongsToField kcurr:MediaField ;
+    kcurr:typicalMajorForJob kcurr:JournalismBroadcastingMajor , kcurr:MediaCommMajor ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:DokseoJakmun ,
+                             kcurr:MaechcheUisasotong , kcurr:JujeTamguDokseo .
+
+kcurr:Announcer a kcurr:Job ;
+    rdfs:label "아나운서"@ko ;
+    kcurr:belongsToField kcurr:MediaField ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:MaechcheUisasotong ,
+                             kcurr:JikmuUisasotong .
+
+kcurr:BroadcastWriter a kcurr:Job ;
+    rdfs:label "방송 작가"@ko ;
+    kcurr:belongsToField kcurr:MediaField , kcurr:CultureArtsField ;
+    kcurr:recommendedSubject kcurr:DokseoJakmun , kcurr:Munhak ,
+                             kcurr:MunhakYeongsang , kcurr:DokseoToronGeul쓰키 .
+
+kcurr:KoreanTeacher a kcurr:Job ;
+    rdfs:label "국어 교사"@ko ;
+    kcurr:belongsToField kcurr:EduResearchField ;
+    kcurr:typicalMajorForJob kcurr:KoreanEduMajor ;
+    kcurr:recommendedSubject kcurr:Munhak , kcurr:DokseoJakmun ,
+                             kcurr:HwapbeopEoneo , kcurr:DokseoToronGeul쓰키 ,
+                             kcurr:EoneosaenghwalTamgu .
+
+kcurr:Lawyer a kcurr:Job ;
+    rdfs:label "변호사"@ko ;
+    kcurr:belongsToField kcurr:LawPoliticsField ;
+    kcurr:recommendedSubject kcurr:DokseoJakmun , kcurr:HwapbeopEoneo ,
+                             kcurr:DokseoToronGeul쓰키 , kcurr:JikmuUisasotong .
+
+kcurr:AdvertisingPlanner a kcurr:Job ;
+    rdfs:label "광고 기획자"@ko ;
+    kcurr:belongsToField kcurr:MarketingBizField ;
+    kcurr:recommendedSubject kcurr:HwapbeopEoneo , kcurr:MaechcheUisasotong ,
+                             kcurr:MunhakYeongsang , kcurr:DokseoJakmun .
+
+kcurr:Writer a kcurr:Job ;
+    rdfs:label "소설가/작가"@ko ;
+    kcurr:belongsToField kcurr:CultureArtsField ;
+    kcurr:recommendedSubject kcurr:Munhak , kcurr:JujeTamguDokseo ,
+                             kcurr:DokseoToronGeul쓰키 , kcurr:DokseoJakmun .
+
+############################
+# 과목 → 대표 직업 연결(대략 예시)
+############################
+
+kcurr:HwapbeopEoneo
+    kcurr:typicalJobForSubject kcurr:Announcer , kcurr:Journalist , kcurr:Lawyer , kcurr:AdvertisingPlanner .
+
+kcurr:DokseoJakmun
+    kcurr:typicalJobForSubject kcurr:Journalist , kcurr:KoreanTeacher , kcurr:Lawyer , kcurr:AdvertisingPlanner , kcurr:Writer .
+
+kcurr:Munhak
+    kcurr:typicalJobForSubject kcurr:Writer , kcurr:KoreanTeacher .
+
+kcurr:MunhakYeongsang
+    kcurr:typicalJobForSubject kcurr:BroadcastWriter , kcurr:AdvertisingPlanner .
+
+############################
+# 오른쪽 패널: 진로·학과 검색 챗봇
+############################
+
+# UI 영역
+kcurr:RightSidebar_CareerChat a kcurr:UIRegion ;
+    rdfs:label "희망 학과·직업 선택과목 매칭 대화창"@ko ;
+    kcurr:hasSearchInputHint "희망하는 학과나 직업을 입력하세요. 예) 국어국문학과, 기자, 광고 기획자"@ko ;
+    kcurr:bindsChatbot kcurr:SubjectMatchChatbot .
+
+# 챗봇 정의
+kcurr:JobBasedIntent a kcurr:ChatbotIntent ;
+    rdfs:label "희망 직업 기반 국어 선택과목 추천"@ko .
+
+kcurr:MajorBasedIntent a kcurr:ChatbotIntent ;
+    rdfs:label "희망 학과 기반 국어 선택과목 추천"@ko .
+
+kcurr:SubjectMatchChatbot a kcurr:Chatbot ;
+    rdfs:label "국어과 선택과목 매칭 챗봇"@ko ;
+    kcurr:intent kcurr:JobBasedIntent , kcurr:MajorBasedIntent ;
+    kcurr:usesRule kcurr:Rule_Journalist , kcurr:Rule_Announcer ,
+                   kcurr:Rule_KoreanLangLitMajor , kcurr:Rule_AdvertisingPRMajor .
+
+# 규칙: 직업이 '기자'인 경우
+kcurr:Rule_Journalist a kcurr:ChatbotRule ;
+    rdfs:label "기자 직업 선택 시 추천 과목 규칙"@ko ;
+    kcurr:triggerJob kcurr:Journalist ;
+    kcurr:returnsSubject kcurr:HwapbeopEoneo ,
+                        kcurr:DokseoJakmun ,
+                        kcurr:MaechcheUisasotong ,
+                        kcurr:JujeTamguDokseo .
+
+# 규칙: 직업이 '아나운서'인 경우
+kcurr:Rule_Announcer a kcurr:ChatbotRule ;
+    rdfs:label "아나운서 직업 선택 시 추천 과목 규칙"@ko ;
+    kcurr:triggerJob kcurr:Announcer ;
+    kcurr:returnsSubject kcurr:HwapbeopEoneo ,
+                        kcurr:MaechcheUisasotong ,
+                        kcurr:JikmuUisasotong .
+
+# 규칙: 학과가 '국어국문학과'인 경우
+kcurr:Rule_KoreanLangLitMajor a kcurr:ChatbotRule ;
+    rdfs:label "국어국문학과 희망 시 추천 과목 규칙"@ko ;
+    kcurr:triggerMajor kcurr:KoreanLangLitMajor ;
+    kcurr:returnsSubject kcurr:Munhak ,
+                        kcurr:DokseoJakmun ,
+                        kcurr:HwapbeopEoneo ,
+                        kcurr:JujeTamguDokseo .
+
+# 규칙: 학과가 '광고홍보학과'인 경우
+kcurr:Rule_AdvertisingPRMajor a kcurr:ChatbotRule ;
+    rdfs:label "광고홍보학과 희망 시 추천 과목 규칙"@ko ;
+    kcurr:triggerMajor kcurr:AdvertisingPRMajor ;
+    kcurr:returnsSubject kcurr:HwapbeopEoneo ,
+                        kcurr:DokseoJakmun ,
+                        kcurr:MaechcheUisasotong ,
+                        kcurr:DokseoToronGeul쓰키 .
